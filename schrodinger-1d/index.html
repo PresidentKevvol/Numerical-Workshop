@@ -19,13 +19,16 @@
         -->
         <script defer type="module">
           window.addEventListener('DOMContentLoaded', () =>
-          import('https://unpkg.com/mathlive?module').then( (mathlive) => mathlive.renderMathInDocument()) );
+          import('https://unpkg.com/mathlive@0.111.4/mathlive.min.mjs?module=').then( (mathlive) => mathlive.renderMathInDocument()) );
         </script>
         <script type="module">
-          import { ComputeEngine } from 'https://unpkg.com/@cortex-js/compute-engine?module';
+          import { ComputeEngine } from 'https://unpkg.com/@cortex-js/compute-engine@0.210.3/dist/esm-min/compute-engine.js';
           const ce = new ComputeEngine();
         </script>
+
         <script src="index.js"></script>
+
+        <!-- pyodide for running python -->
         <script src="https://cdn.jsdelivr.net/pyodide/v0.23.2/full/pyodide.js"></script>
         <script>
           async function main(){

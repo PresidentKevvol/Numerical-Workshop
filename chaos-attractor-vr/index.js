@@ -1,6 +1,3 @@
-//the compute engine
-var ce;
-
 class Particle {
     constructor(x0, y0, z0, head_c, trail_c) {
         this.init_pos = [x0, y0, z0];
@@ -21,11 +18,6 @@ class Particle {
             var x1 = cur_pos[0] + exps[0].subs(sub_vec).N().valueOf() * dt;
             var y1 = cur_pos[1] + exps[1].subs(sub_vec).N().valueOf() * dt;
             var z1 = cur_pos[2] + exps[2].subs(sub_vec).N().valueOf() * dt;
-            
-            // ce.set(sub_vec);
-            // var x1 = cur_pos[0] + exps[0].N().valueOf() * dt;
-            // var y1 = cur_pos[1] + exps[1].N().valueOf() * dt;
-            // var z1 = cur_pos[2] + exps[2].N().valueOf() * dt;
 
             cur_pos = [x1, y1, z1];
         }

@@ -18,16 +18,9 @@
         <!-- cortex js math engine -->
         <script defer type="module">
             window.addEventListener('DOMContentLoaded', () =>
-            import('https://unpkg.com/mathlive?module').then( (mathlive) => mathlive.renderMathInDocument()) );
+            import('https://unpkg.com/mathlive@0.111.4/mathlive.min.mjs?module=').then( (mathlive) => mathlive.renderMathInDocument()) );
         </script>
-        <script src="//unpkg.com/@cortex-js/compute-engine"></script>
-        <script>
-            window.onload = function() {
-              ce = new ComputeEngine.ComputeEngine();
-              console.log(ce.parse("e^{i\\pi}").N().latex);
-              // ➔ "-1"
-            }
-        </script>
+        <script src="//unpkg.com/@cortex-js/compute-engine@0.210.3/dist/esm-min/compute-engine.js" type="module"></script>
 
         <link rel="stylesheet" href="index.css">
 

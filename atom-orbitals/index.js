@@ -112,7 +112,8 @@ function mid2_render_pressed() {
     for (var i=0; i<equation_fields.length; i++) {
         // for each equation field, we extract the value
         // note: it can be complex
-        var expr = equation_fields[i].expression;
+        // var expr = equation_fields[i].expression;
+        var expr = MathfieldElement.computeEngine.parse(equation_fields[i].getValue());
         // todo: handle variable symbol substitution if exists...
 
         // extract real and imaginary values
