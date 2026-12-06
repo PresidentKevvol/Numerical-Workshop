@@ -4,8 +4,8 @@
     font-family: 'Now', sans-serif;
     padding: 1em;
     position: absolute;
-    width: 500px;
-    height: 600px;
+    width: 700px;
+    height: 800px;
     background-color: #ebfdff;
     text-align: center;
     font-size: 1.2em;
@@ -18,4 +18,15 @@
 #html-panel .tips {
     position: absolute;
     bottom: 1em;
+}
+
+#molecule-view {}
+
+input {
+    color: deepskyblue;
+}
+
+input.render-param-slider {
+    color: deepskyblue;
+    width: 450px;
 }

@@ -16,7 +16,9 @@ AFRAME.registerShader('volumetric', {
         boxDim: {type: 'vec3', is: 'uniform', default: {x: 5.0, y: 5.0, z: 5.0}},
         posColor: {type: 'vec3', is: 'uniform', default: {x: 0.9, y: 0.5, z: 0.1}},
         negColor: {type: 'vec3', is: 'uniform', default: {x: 0.2, y: 0.6, z: 0.9}},
-        orbitalChoice: {type: 'int', is: 'uniform', default: 9}
+        orbitalChoice: {type: 'int', is: 'uniform', default: 9},
+        densityThreshold: {type: 'float', is: 'uniform', default: 0.001},
+        densityScaleFactor: {type: 'float', is: 'uniform', default: 50.0},
     },
     vertexShader: default_vertshade,
     fragmentShader: `
@@ -35,10 +37,11 @@ uniform vec3 boxDim;
 uniform vec3 posColor;
 uniform vec3 negColor;
 
+uniform float densityThreshold;
+uniform float densityScaleFactor;
+
 // which standalone real valued orbital to render
 uniform int orbitalChoice;
-
-float densityCap = 0.25;
 
 // convert a vec3 in cartesian to spherical coordinates
 // note: in the cartesian here, z is up
@@ -236,7 +239,7 @@ void main() {
             float density = psi * psi;
 
             // Accumulate density if it's significant
-            if (density > 0.001) {
+            if (density > densityThreshold) {
                 // Multiply by step size for numerical integration over the volume
                 // densityTotal += density * dt;
 
@@ -248,10 +251,9 @@ void main() {
                     phase = negColor;
                 }
 
-                float step_alpha = 1.0 - exp(-density * dt * 50.0);
+                float step_alpha = 1.0 - exp(-density * dt * densityScaleFactor);
                 acc_color += phase * step_alpha * transmittance;
                 transmittance *= (1.0 - step_alpha);
-                // color += phase * density * dt * max(densityCap - densityTotal, 0.0) / densityCap * 8.0;
             }
 
             // early exit if the color quota is filled or  ray has passed the area of interest
@@ -281,6 +283,7 @@ const atomic_orbital_indices = {
 
 // code injection to create a new custom glsl shader and register it to aframe
 // using code generated from a template
+// note: not used
 async function register_shader_injection(atoms, spatial_scale, orbital_indices) {
     // discard old ones
     try{
@@ -304,7 +307,9 @@ async function register_shader_injection(atoms, spatial_scale, orbital_indices) 
         opacity: {type: 'number', is: 'uniform', default: 1.0},
         boxDim: {type: 'vec3', is: 'uniform', default: {x: 1.0, y: 1.0, z: 1.0}},
         posColor: {type: 'vec3', is: 'uniform', default: {x: 0.9, y: 0.5, z: 0.1}},
-        negColor: {type: 'vec3', is: 'uniform', default: {x: 0.2, y: 0.6, z: 0.9}}
+        negColor: {type: 'vec3', is: 'uniform', default: {x: 0.2, y: 0.6, z: 0.9}},
+        densityThreshold: {type: 'float', is: 'uniform', default: 0.001},
+        densityScaleFactor: {type: 'float', is: 'uniform', default: 50.0},
     };
 
     // for the code evaluating the wave function at a point
@@ -371,6 +376,7 @@ async function register_shader_injection_specific(atoms, orbital_indices, box_di
         negColor: {type: 'vec3', is: 'uniform', default: {x: 0.2, y: 0.6, z: 0.9}},
         reducedOpacityForNucDots: {type: 'int', is: 'uniform', default: 1},
         densityThreshold: {type: 'float', is: 'uniform', default: 0.001},
+        densityScaleFactor: {type: 'float', is: 'uniform', default: 50.0},
     };
 
     // for the code evaluating the wave function at a point

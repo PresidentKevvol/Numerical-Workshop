@@ -100,7 +100,6 @@ async function import_setup(ob) {
         var ao_shader_name = `ao-${i}`;
         await register_shader_injection_specific(atoms_new, ob.orbital_indices, diag, ao_shader_name, ao_coeffs);
     }
-    // await register_shader_injection(atoms_new, diag/2.0, ob.orbital_indices);
 
     // also add the dots representing the nuclei
     const dots_container = targ.getElementsByClassName("nuclei-dots")[0];
@@ -247,6 +246,21 @@ async function import_custom_molecule() {
     }
 }
 
+// when the render parameters sliders are moved
+function density_threshold_slider_input() {
+    var v = parseFloat(document.getElementById("slider-density-threshold").value);
+    var dens_threshold = Math.pow(10.0, v);
+    const orb_box = document.getElementById('orbital-box');
+    orb_box.setAttribute("material", {"densityThreshold": dens_threshold});
+}
+
+function density_scale_factor_slider_input() {
+    var v = parseFloat(document.getElementById("slider-density-scale-factor").value);
+    var dens_scale_factor = Math.pow(10.0, v);
+    const orb_box = document.getElementById('orbital-box');
+    orb_box.setAttribute("material", {"densityScaleFactor": dens_scale_factor});
+}
+
 function ijs_setup() {
     // select orbital buttons of basic mode
     var select_orbs = document.getElementsByClassName('select-orbitals');
@@ -256,6 +270,9 @@ function ijs_setup() {
 
     document.getElementById("show-nuclei-checkbox").addEventListener("input", show_nuclei_input);
     document.getElementById("show-nuclei-checkbox").checked = true;
+    document.getElementById("slider-density-threshold").addEventListener("input", density_threshold_slider_input);
+    document.getElementById("slider-density-scale-factor").addEventListener("input", density_scale_factor_slider_input);
+
     // document.getElementById("show-nuclei-checkbox-label").addEventListener("click", (e) => {e.preventDefault();});
 
     document.getElementById("slider-roll").addEventListener("input", rotation_slider_input);

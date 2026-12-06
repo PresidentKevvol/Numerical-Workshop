@@ -29,8 +29,7 @@ uniform vec3 negColor;
 uniform int reducedOpacityForNucDots;
 
 uniform float densityThreshold;
-
-float densityCap = 0.25;
+uniform float densityScaleFactor;
 
 // convert a vec3 in cartesian to spherical coordinates
 // note: in the cartesian here, z is up
@@ -221,12 +220,12 @@ void main() {
                     phase = negColor;
                 }
 
-                float step_alpha = 1.0 - exp(-density * dt * 50.0);
+                float step_alpha = 1.0 - exp(-density * dt * densityScaleFactor);
                 acc_color += phase * step_alpha * transmittance;
                 transmittance *= (1.0 - step_alpha);
             }
 
-            // early exit if the color quota is filled or  ray has passed the area of interest
+            // early exit if the color quota is filled or ray has passed the area of interest
             if (t > tFar || transmittance < 0.002) {
                 // color = vec3(0.0, 1.0, 0.0);
                 break;

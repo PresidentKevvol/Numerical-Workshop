@@ -167,7 +167,7 @@
                     <!-- cursor indicator sphere for aframe html controls -->
                     <a-sphere color="#bfbfbf" radius="0.005" id="cursor" material="shader:flat" visible="false" ></a-sphere>
                     <!-- the control panel -->
-                    <a-entity html="html:#html-panel; cursor:#cursor;" position="-0.8 1.0 -0.8" rotation="0 45 0"></a-entity>
+                    <a-entity html="html:#html-panel; cursor:#cursor;" position="-0.85 1.0 -0.85" rotation="0 45 0"></a-entity>
 
                     <!-- emotional support dodecahedron -->
                     <!-- <a-dodecahedron mixin="interactable-objects" color="#bfffff" radius="0.05" position="0.6 1.0 -0.1" id="support-dodecahedron"></a-dodecahedron> -->
@@ -241,19 +241,34 @@
                     </div>
 
                     <div id="molecule-view" class="display-none">
-                        Atomic orbital around each atom <br>
-                        <div class="ao-selection"></div>
+                        <div class="collapsible sect-title">Atomic orbital around each atom <span class="collapsible-indicator">+</span></div>
+                        <div class="collapsible-content" >
+                            <div class="ao-selection"></div>
+                        </div>
+                        <div class="collapsible sect-title">Superposed molecular orbital <span class="collapsible-indicator">+</span></div>
+                        <div class="collapsible-content" >
+                            <div class="mo-selection"></div>
+                        </div>
                         <br>
-                        Superposed molecular orbital <br>
-                        <div class="mo-selection"></div>
-                        <br>
-                        <input type="checkbox" id="show-nuclei-checkbox" checked> Show atom nuclei
+                        <input type="checkbox" id="show-nuclei-checkbox" checked> Show atom nuclei <br>
                     </div>
 
                     <!-- <div id="debug-section">
                     debug <br>
                     <div class="debug"></div>
                     </div> -->
+
+                    <table>
+                        <tr>
+                            <td>Density Threshold</td>
+                            <td><input id="slider-density-threshold" class="render-param-slider" type="range" min="-5" max="-1" step="0.1" value="-3"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Density Scale Factor</td>
+                            <td><input id="slider-density-scale-factor" class="render-param-slider" type="range" min="0" max="3" step="0.05" value="1.7"></td>
+                        </tr>
+                    </table>
 
                     <div class="tips">
                         Tips: On VR headsets, grab and resize <br>the orbital cloud using the grip button.

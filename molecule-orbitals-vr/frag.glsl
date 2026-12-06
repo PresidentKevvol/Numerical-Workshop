@@ -12,7 +12,8 @@ uniform vec3 boxDim;
 uniform vec3 posColor;
 uniform vec3 negColor;
 
-float densityCap = 0.25;
+uniform float densityThreshold;
+uniform float densityScaleFactor;
 
 // convert a vec3 in cartesian to spherical coordinates
 // note: in the cartesian here, z is up
@@ -129,7 +130,7 @@ void main() {
             float density = psi * psi;
 
             // Accumulate density if it's significant
-            if (density > 0.001) {
+            if (density > densityThreshold) {
                 // Multiply by step size for numerical integration over the volume
                 // densityTotal += density * dt;
 
@@ -141,10 +142,9 @@ void main() {
                     phase = negColor;
                 }
 
-                float step_alpha = 1.0 - exp(-density * dt * 50.0);
+                float step_alpha = 1.0 - exp(-density * dt * densityScaleFactor);
                 acc_color += phase * step_alpha * transmittance;
                 transmittance *= (1.0 - step_alpha);
-                // color += phase * density * dt * max(densityCap - densityTotal, 0.0) / densityCap * 8.0;
             }
 
             // early exit if the color quota is filled or  ray has passed the area of interest
