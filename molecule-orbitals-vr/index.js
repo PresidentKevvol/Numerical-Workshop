@@ -236,6 +236,17 @@ async function activate_advanced() {
     document.getElementById("activated-hint").innerHTML = "Advanced mode activated";
 }
 
+// for importing custom molecule preset to render, under advanced settings tab
+async function import_custom_molecule() {
+    try {
+        const custom_mol = JSON.parse(document.getElementById('import-custom-field').value);
+        await import_setup(custom_mol);
+        document.getElementById("imported-custom-hint").innerHTML = `Loaded custom molecule with ${custom_mol.atoms.length} atoms and ${custom_mol.mo_coeffs.length} base orbitals.`;
+    } catch (error) {
+        document.getElementById("imported-custom-hint").innerHTML = `Failed to load custom molecule, is the formatting wrong?`;
+    }
+}
+
 function ijs_setup() {
     // select orbital buttons of basic mode
     var select_orbs = document.getElementsByClassName('select-orbitals');
@@ -252,6 +263,8 @@ function ijs_setup() {
     document.getElementById("slider-yaw").addEventListener("input", rotation_slider_input);
 
     document.getElementById("advanced-mode").addEventListener("click", activate_advanced);
+
+    document.getElementById("import-custom").addEventListener("click", import_custom_molecule);
 }
 
 document.addEventListener("DOMContentLoaded", ijs_setup);

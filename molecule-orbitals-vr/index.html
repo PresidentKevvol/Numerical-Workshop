@@ -106,7 +106,7 @@
                 <button class="select-orbitals" orbital="13">\( 3d_{xy} \)</button>
             </div>
 
-            <div class="collapsible sect-title">Choose molecule <span class="collapsible-indicator">+</span></div>
+            <div class="collapsible sect-title">Choose Molecule <span class="collapsible-indicator">+</span></div>
             <div class="collapsible-content" >
                 <div id="stock-molecules"></div>
             </div>
@@ -263,7 +263,7 @@
         </div>
 
         <div id="mid-4" class="mid">
-            <div class="collapsible sect-title">Rotation support <span class="collapsible-indicator">+</span></div>
+            <div class="collapsible sect-title">Rotation Support <span class="collapsible-indicator">+</span></div>
             <div id="stock-molecules" class="collapsible-content" style="display: none;">
                 <div id="rotate-support">
                     Rotational support for mobile and desktop. <br>
@@ -277,9 +277,9 @@
                 </div>
             </div>
 
-            <div class="collapsible sect-title">Advanced mode <span class="collapsible-indicator">+</span></div>
+            <div class="collapsible sect-title">Advanced Settings <span class="collapsible-indicator">+</span></div>
             <div class="collapsible-content" >
-                Advanced mode: <br>
+                <h3>Advanced mode for the default stock molecules</h3>
                 - Way more molecular orbitals <br>
                 - Stock molecules computed with cc-pVDZ basis set (as opposed to sto-6g) <br>
                 - each atom have more atomic orbitals (an entire extra energy level, i.e. period 2 elements goes up to 3d orbitals) <br>
@@ -287,6 +287,17 @@
                 <span class="caution">Caution: might cause lag or crash on older hardware</span> <br>
                 <button id="advanced-mode">Activate advanced mode</button>
                 <span class="caution" id="activated-hint"></span>
+                <br>
+                <h3>Import your own molecule presets</h3>
+                1. Go to
+                <a href="https://github.com/DeepFriedPancake/Numerical-Workshop-stock-molecule-creator">this github repo</a>,
+                download it and run the code to generate the molecule with the basis set you like. <br>
+                <br>
+                2. Paste the JSON object down here: <br>
+                <textarea id="import-custom-field"></textarea> <br>
+                <br>
+                3. <button id="import-custom">Import molecule</button> <br>
+                <span class="caution" id="imported-custom-hint"></span>
             </div>
         </div>
 
