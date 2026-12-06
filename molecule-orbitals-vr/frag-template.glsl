@@ -149,6 +149,138 @@ float orb_3dxy(vec3 p, float Z) {
     float Y = 1.0/(81.0*sqrt(2.0)) * SQRT_PI_INV * Z_1_5 * sin_theta * sin_theta * sin(2.0 * p.z);
     return R*Y;
 }
+float orb_4s(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = (24.0 - 18.0*rh + 3.0*rh*rh - 0.125*rh*rh*rh) * exp(-rh/4.0);
+    float Y = 1.0/(96.0 * 2.0) * SQRT_PI_INV * Z_1_5;
+    return R*Y;
+}
+float orb_4pz(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh * (20.0 - 5.0*rh + 0.25*rh*rh) * exp(-rh/4.0);
+    float Y = 1.0/(64.0 * sqrt(15.0)) * sqrt(0.75) * SQRT_PI_INV * Z_1_5 * cos(p.y);
+    return R*Y;
+}
+float orb_4px(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh * (20.0 - 5.0*rh + 0.25*rh*rh) * exp(-rh/4.0);
+    float Y = 1.0/(64.0 * sqrt(15.0)) * sqrt(0.75) * SQRT_PI_INV * Z_1_5 * sin(p.y) * cos(p.z);
+    return R*Y;
+}
+float orb_4py(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh * (20.0 - 5.0*rh + 0.25*rh*rh) * exp(-rh/4.0);
+    float Y = 1.0/(64.0 * sqrt(15.0)) * sqrt(0.75) * SQRT_PI_INV * Z_1_5 * sin(p.y) * sin(p.z);
+    return R*Y;
+}
+float orb_4dz2(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh * (6.0 - 0.5*rh) * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float Y = 1.0/(384.0*sqrt(5.0)) * sqrt(5.0/16.0) * SQRT_PI_INV * Z_1_5 * (3.0 * cos_theta*cos_theta - 1.0);
+    return R*Y;
+}
+float orb_4dxz(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh * (6.0 - 0.5*rh) * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float Y = 1.0/(384.0*sqrt(5.0)) * sqrt(15.0/4.0) * SQRT_PI_INV * Z_1_5 * sin(p.y) * cos(p.y) * cos(p.z);
+    return R*Y;
+}
+float orb_4dyz(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh * (6.0 - 0.5*rh) * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float Y = 1.0/(384.0*sqrt(5.0)) * sqrt(15.0/4.0) * SQRT_PI_INV * Z_1_5 * sin(p.y) * cos(p.y) * sin(p.z);
+    return R*Y;
+}
+float orb_4dx2y2(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh * (6.0 - 0.5*rh) * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(384.0*sqrt(5.0)) * sqrt(15.0/16.0) * SQRT_PI_INV * Z_1_5 * sin_theta * sin_theta * cos(2.0 * p.z);
+    return R*Y;
+}
+float orb_4dxy(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh * (6.0 - 0.5*rh) * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(384.0*sqrt(5.0)) * sqrt(15.0/16.0) * SQRT_PI_INV * Z_1_5 * sin_theta * sin_theta * sin(2.0 * p.z);
+    return R*Y;
+}
+float orb_4fz3(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh*rh * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float Y = 1.0/(768.0*sqrt(35.0)) * sqrt(7.0/16.0) * SQRT_PI_INV * Z_1_5 * (5.0 * cos_theta*cos_theta - 3.0) * cos_theta;
+    return R*Y;
+}
+float orb_4fxz2(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh*rh * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(768.0*sqrt(35.0)) * sqrt(21.0/32.0) * SQRT_PI_INV * Z_1_5 * sin_theta * (5.0 * cos_theta*cos_theta - 1.0) * cos(p.z);
+    return R*Y;
+}
+float orb_4fyz2(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh*rh * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(768.0*sqrt(35.0)) * sqrt(21.0/32.0) * SQRT_PI_INV * Z_1_5 * sin_theta * (5.0 * cos_theta*cos_theta - 1.0) * sin(p.z);
+    return R*Y;
+}
+float orb_4fzx2y2(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh*rh * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(768.0*sqrt(35.0)) * sqrt(105.0/16.0) * SQRT_PI_INV * Z_1_5 * sin_theta*sin_theta * cos_theta * cos(2.0 * p.z);
+    return R*Y;
+}
+float orb_4fxyz(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh*rh * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(768.0*sqrt(35.0)) * sqrt(105.0/16.0) * SQRT_PI_INV * Z_1_5 * sin_theta*sin_theta * cos_theta * sin(2.0 * p.z);
+    return R*Y;
+}
+float orb_4fxx23y2(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh*rh * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(768.0*sqrt(35.0)) * sqrt(35.0/32.0) * SQRT_PI_INV * Z_1_5 * sin_theta*sin_theta*sin_theta * cos(3.0 * p.z);
+    return R*Y;
+}
+float orb_4fy3x2y2(vec3 p, float Z) {
+    float rh = Z * p.x;
+    float Z_1_5 = Z * sqrt(Z);
+    float R = rh*rh*rh * exp(-rh/4.0);
+    float cos_theta = cos(p.y);
+    float sin_theta = sin(p.y);
+    float Y = 1.0/(768.0*sqrt(35.0)) * sqrt(35.0/32.0) * SQRT_PI_INV * Z_1_5 * sin_theta*sin_theta*sin_theta * sin(3.0 * p.z);
+    return R*Y;
+}
 
 // evaluate an overall wavefunction at a point
 float getWaveFunction(vec3 p) {
