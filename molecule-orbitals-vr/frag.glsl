@@ -279,10 +279,12 @@ float getWaveFunction(vec3 p) {
 
     switch (orbitalChoice) {
         case 0:  return orb_1s(p_sp, Z);
+
         case 1:  return orb_2s(p_sp, Z);
         case 2:  return orb_2pz(p_sp, Z);
         case 3:  return orb_2px(p_sp, Z);
         case 4:  return orb_2py(p_sp, Z);
+
         case 5:  return orb_3s(p_sp, Z);
         case 6:  return orb_3pz(p_sp, Z);
         case 7:  return orb_3px(p_sp, Z);
@@ -292,6 +294,24 @@ float getWaveFunction(vec3 p) {
         case 11: return orb_3dyz(p_sp, Z);
         case 12: return orb_3dx2y2(p_sp, Z);
         case 13: return orb_3dxy(p_sp, Z);
+
+        case 14: return orb_4s(p_sp, Z);
+        case 15: return orb_4pz(p_sp, Z);
+        case 16: return orb_4px(p_sp, Z);
+        case 17: return orb_4py(p_sp, Z);
+        case 18: return orb_4dz2(p_sp, Z);
+        case 19: return orb_4dxz(p_sp, Z);
+        case 20: return orb_4dyz(p_sp, Z);
+        case 21: return orb_4dx2y2(p_sp, Z);
+        case 22: return orb_4dxy(p_sp, Z);
+        case 23: return orb_4fz3(p_sp, Z);
+        case 24: return orb_4fxz2(p_sp, Z);
+        case 25: return orb_4fyz2(p_sp, Z);
+        case 26: return orb_4fzx2y2(p_sp, Z);
+        case 27: return orb_4fxyz(p_sp, Z);
+        case 28: return orb_4fxx23y2(p_sp, Z);
+        case 29: return orb_4fy3x2y2(p_sp, Z);
+
         default: return 0.0;
     }
 

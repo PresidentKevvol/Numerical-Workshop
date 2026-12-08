@@ -1,7 +1,7 @@
 var canvas;
 var gl;
 
-const NUM_ORB_FUNCS = 14;
+const NUM_ORB_FUNCS = 30;
 
 var program;
 var vertices;
@@ -11,6 +11,9 @@ var resolutionLocation;
 var timeLocation;
 var mouseLocation;
 var orbAmplitudesLocation;
+var densThresholdLocation;
+var densScaleFactorLocation;
+var spatialScaleLocation;
 
 // Resize canvas to fit screen
 function resize() {
@@ -206,6 +209,33 @@ function rotation_slider_input() {
     requestAnimationFrame(render);
 }
 
+// when the render parameters sliders are moved
+function density_threshold_slider_input() {
+    var v = parseFloat(document.getElementById("slider-density-threshold").value);
+    var dens_threshold = Math.pow(10.0, v);
+    gl.uniform1f(densThresholdLocation, dens_threshold);
+
+    // update render
+    requestAnimationFrame(render);
+}
+
+function density_scale_factor_slider_input() {
+    var v = parseFloat(document.getElementById("slider-density-scale-factor").value);
+    var dens_scale_factor = Math.pow(10.0, v);
+    gl.uniform1f(densScaleFactorLocation, dens_scale_factor);
+    
+    // update render
+    requestAnimationFrame(render);
+}
+
+function spatial_scale_slider_input() {
+    var v = parseFloat(document.getElementById("slider-spatial-scale").value);
+    gl.uniform1f(spatialScaleLocation, v);
+    
+    // update render
+    requestAnimationFrame(render);
+}
+
 async function ijs_setup() {
     //the cortex js fields for latex expressions
     //access the expressions contained inside by equation_fields[i].expression
@@ -237,6 +267,9 @@ async function ijs_setup() {
     timeLocation = gl.getUniformLocation(program, "u_time");
     mouseLocation = gl.getUniformLocation(program, "u_mouse");
     orbAmplitudesLocation = gl.getUniformLocation(program, "u_orbitals_amplitudes");
+    densThresholdLocation = gl.getUniformLocation(program, "u_density_threshold");
+    densScaleFactorLocation = gl.getUniformLocation(program, "u_density_scale_factor");
+    spatialScaleLocation = gl.getUniformLocation(program, "u_spatial_scale");
 
     window.addEventListener('resize', resize);
     resize();
@@ -257,10 +290,17 @@ async function ijs_setup() {
     document.getElementById("slider-pitch").addEventListener("input", rotation_slider_input);
     document.getElementById("slider-yaw").addEventListener("input", rotation_slider_input);
 
+    document.getElementById("slider-density-threshold").addEventListener("input", density_threshold_slider_input);
+    document.getElementById("slider-density-scale-factor").addEventListener("input", density_scale_factor_slider_input);
+    document.getElementById("slider-spatial-scale").addEventListener("input", spatial_scale_slider_input);
+
     // default image: 3dz^2 orbital
     var res = new Float32Array(NUM_ORB_FUNCS * 2);
     res[18] = 1.0;
     gl.uniform2fv(orbAmplitudesLocation, res);
+    gl.uniform1f(densThresholdLocation, 0.001);
+    gl.uniform1f(densScaleFactorLocation, 8.0);
+    gl.uniform1f(spatialScaleLocation, 7.5);
     requestAnimationFrame(render);
 }
 

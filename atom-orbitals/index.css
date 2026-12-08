@@ -28,3 +28,11 @@ div#mid-4 {
 div#mid-4 input.rot-slider {
     width: 65vw;
 }
+
+div#mid-5 {
+    text-align: center;
+}
+
+div#mid-5 input.render-param-slider {
+    width: 60vw;
+}
